@@ -22,8 +22,13 @@ class AnnouncementDetailScreen extends StatelessWidget {
       ),
     );
     if (yes == true) {
-      await AnnouncementService().delete(announcement.id);
-      if (context.mounted) Navigator.pop(context);
+  await AnnouncementService().delete(announcement.id);
+  if (context.mounted) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Announcement deleted')),
+    );
+    Navigator.pop(context);
+      } 
     }
   }
 

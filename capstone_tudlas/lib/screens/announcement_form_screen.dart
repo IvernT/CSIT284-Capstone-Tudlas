@@ -18,17 +18,29 @@ class _AnnouncementFormScreenState extends State<AnnouncementFormScreen> {
   bool _saving = false;
 
   Future<void> _save() async {
-    if (!_formKey.currentState!.validate()) return;
-    setState(() => _saving = true);
-    final title = _title.text.trim();
-    final body = _body.text.trim();
-    if (widget.existing == null) {
-      await _service.add(title, body);
-    } else {
+  if (!_formKey.currentState!.validate()) return;
+  setState(() => _saving = true);
+  final title = _title.text.trim();
+  final body = _body.text.trim();
+  final editing = widget.existing != null;
+  try {
+    if (editing) {
       await _service.update(widget.existing!.id, title, body);
+    } else {
+      await _service.add(title, body);
     }
-    if (mounted) Navigator.pop(context, true);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(editing ? 'Announcement updated' : 'Announcement posted'),
+    ));
+    Navigator.pop(context, true);
+  } catch (e) {
+    if (!mounted) return;
+    setState(() => _saving = false);
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text('Failed to save: $e')));
   }
+}
 
   @override
   void dispose() {
