@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/announcement.dart';
 import '../services/announcement_service.dart';
 import 'announcement_form_screen.dart';
+import 'package:intl/intl.dart';
 
 class AnnouncementDetailScreen extends StatelessWidget {
   final Announcement announcement;
@@ -58,7 +59,7 @@ class AnnouncementDetailScreen extends StatelessWidget {
           children: [
             Text(announcement.title, style: Theme.of(context).textTheme.headlineSmall),
             const SizedBox(height: 8),
-            Text('Posted: ${d.month}/${d.day}/${d.year}', style: Theme.of(context).textTheme.bodySmall),
+            Text(DateFormat('MMM d, y').format(d), style: Theme.of(context).textTheme.bodySmall),
             const Divider(height: 24),
             Text(announcement.body, style: Theme.of(context).textTheme.bodyLarge),
           ],

@@ -1,6 +1,7 @@
 import 'package:capstone_tudlas/screens/announcement_datail_screen.dart';
 import 'package:flutter/material.dart';
 import '../models/announcement.dart';
+import 'package:intl/intl.dart';
 
 class AnnouncementCard extends StatelessWidget {
   final Announcement announcement;
@@ -15,7 +16,7 @@ class AnnouncementCard extends StatelessWidget {
       child: ListTile(
         title: Text(announcement.title),
         subtitle: Text(announcement.body, maxLines: 2, overflow: TextOverflow.ellipsis),
-        trailing: Text('${d.month}/${d.day}/${d.year}'),
+        trailing: Text(DateFormat('MMM d, y').format(d)),
         onTap: () => Navigator.push(
           context,
           MaterialPageRoute(
