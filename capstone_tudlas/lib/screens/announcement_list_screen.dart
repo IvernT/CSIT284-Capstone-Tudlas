@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/announcement.dart';
 import '../services/announcement_service.dart';
 import 'announcement_form_screen.dart';
+import '../theme/app_theme.dart';
 
 class AnnouncementListScreen extends StatefulWidget {
   const AnnouncementListScreen({super.key});
@@ -42,11 +43,13 @@ class _AnnouncementListScreenState extends State<AnnouncementListScreen> {
         ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel')),
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Cancel'),
+          ),
           FilledButton(
-              onPressed: () => Navigator.pop(ctx, controller.text),
-              child: const Text('Enter')),
+            onPressed: () => Navigator.pop(ctx, controller.text),
+            child: const Text('Enter'),
+          ),
         ],
       ),
     );
@@ -74,8 +77,18 @@ class _AnnouncementListScreenState extends State<AnnouncementListScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(_isAdmin ? 'Admin Mode' : 'School Announcements'),
-        backgroundColor: _isAdmin ? scheme.tertiaryContainer : null,
+        backgroundColor: _isAdmin ? scheme.tertiary : null,
+        foregroundColor: _isAdmin ? scheme.onTertiary : null,
         actions: [
+          IconButton(
+            icon: Icon(
+              Theme.of(context).brightness == Brightness.dark
+                  ? Icons.light_mode
+                  : Icons.dark_mode,
+            ),
+            tooltip: 'Toggle dark mode',
+            onPressed: toggleTheme,
+          ),
           if (_isAdmin)
             IconButton(
               icon: const Icon(Icons.cloud_upload),
@@ -98,11 +111,16 @@ class _AnnouncementListScreenState extends State<AnnouncementListScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               child: Row(
                 children: [
-                  Icon(Icons.admin_panel_settings,
-                      size: 18, color: scheme.onTertiaryContainer),
+                  Icon(
+                    Icons.admin_panel_settings,
+                    size: 18,
+                    color: scheme.onTertiaryContainer,
+                  ),
                   const SizedBox(width: 8),
-                  Text('You can post, edit, and delete announcements',
-                      style: TextStyle(color: scheme.onTertiaryContainer)),
+                  Text(
+                    'You can post, edit, and delete announcements',
+                    style: TextStyle(color: scheme.onTertiaryContainer),
+                  ),
                 ],
               ),
             ),
@@ -129,21 +147,27 @@ class _AnnouncementListScreenState extends State<AnnouncementListScreen> {
                   return const Center(child: CircularProgressIndicator());
                 }
                 final items = snapshot.data!
-                    .where((a) =>
-                        a.title.toLowerCase().contains(_query) ||
-                        a.body.toLowerCase().contains(_query))
+                    .where(
+                      (a) =>
+                          a.title.toLowerCase().contains(_query) ||
+                          a.body.toLowerCase().contains(_query),
+                    )
                     .toList();
                 if (items.isEmpty) {
                   return Center(
-                    child: Text(_query.isEmpty
-                        ? 'No announcements yet.'
-                        : 'No results for "$_query"'),
+                    child: Text(
+                      _query.isEmpty
+                          ? 'No announcements yet.'
+                          : 'No results for "$_query"',
+                    ),
                   );
                 }
                 return ListView.builder(
                   itemCount: items.length,
                   itemBuilder: (context, i) => AnnouncementCard(
-                      announcement: items[i], isAdmin: _isAdmin),
+                    announcement: items[i],
+                    isAdmin: _isAdmin,
+                  ),
                 );
               },
             ),
@@ -157,7 +181,8 @@ class _AnnouncementListScreenState extends State<AnnouncementListScreen> {
               onPressed: () => Navigator.push(
                 context,
                 MaterialPageRoute(
-                    builder: (_) => const AnnouncementFormScreen()),
+                  builder: (_) => const AnnouncementFormScreen(),
+                ),
               ),
             )
           : null,
